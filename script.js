@@ -28,6 +28,58 @@ if (Number.isNaN(secondNumber)) {
   process.exit(1);
 }
 
+/*let choix = await prompt("choisis 1 pour (+) ou 2 pour (-) ");
+if (choix == "1") {
+  console.log(`le resultat est : ${firstNumber + secondNumber}`);
+} else if (choix == "2") {
+  console.log(`le resultat est : ${firstNumber - secondNumber}`);
+} else {
+  console.log("il faut choisir entre 1 ou 2");
+  process.exit(1);
+}*/
+if (
+  firstNumber > -100000000000000 &&
+  firstNumber < 100000000000000 &&
+  secondNumber > -100000000000000 &&
+  secondNumber < 100000000000000
+) {
+  let choix;
+  while (choix != "1" && choix != "2" && choix != "3" && choix != "4") {
+    choix = await prompt(
+      "choisis : 1 pour (+) , 2 pour (-) , 3 pour (*) , 4 pour (/) "
+    );
+  }
+
+  switch (choix) {
+    case "1":
+      console.log(`le resultat est : ${firstNumber + secondNumber}`);
+      break;
+
+    case "2":
+      console.log(`le resultat est : ${firstNumber - secondNumber}`);
+      break;
+    case "3":
+      console.log(`le resultat est : ${firstNumber * secondNumber}`);
+      break;
+
+    case "4":
+      if (secondNumber == 0) {
+        console.log("la division par zero est impossible");
+        process.exit(1);
+      } else {
+        console.log(`le resultat est : ${firstNumber / secondNumber}`);
+        break;
+      }
+
+    default:
+      console.log("il faut choisir entre 1 ou 2");
+      process.exit(1);
+  }
+} else {
+  console.log(
+    "donner des nombres compris entre a -100000000000000 et 100000000000000 "
+  );
+}
 // 🦁 Utilise switch pour gérer les différents cas
 // 📖 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch
 // 💡 switch (operator) {
@@ -36,4 +88,3 @@ if (Number.isNaN(secondNumber)) {
 // 💡     break;
 // 💡   ...
 // 💡 }
-console.log("The result of division is : ", firstNumber / secondNumber);
